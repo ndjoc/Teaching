@@ -29,5 +29,5 @@ You can use the `.Rmd` files to regenerate the HTML outputs locally with your ow
 ## Notes
 
 - All HTML files are rendered using **R Markdown** and are viewable in any modern web browser.  
-- The repository is intended for educational purposes in data analysis and EEG tutorials.
+- The repository is intended for educational purposes in data analysis and MEG tutorials.
 
