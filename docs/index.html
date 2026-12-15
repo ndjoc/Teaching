@@ -3,193 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Teaching materials, seminar resources, and practical tutorials for data analysis and EEG research.">
-  <title>Teaching | Niklas Jocher</title>
+  <meta name="description" content="Teaching materials and practical tutorials for data analysis and EEG research.">
+  <title>Teaching – Niklas Jocher</title>
   <style>
     :root {
-      --ink: #182b3a;
-      --muted: #627384;
-      --paper: #f5f7f8;
-      --surface: #ffffff;
-      --line: #e2e8ec;
-      --accent: #176b68;
-      --accent-dark: #105451;
-      --accent-soft: #e6f2f0;
-      --warm: #e7a65a;
-      --shadow: 0 14px 40px rgba(24,43,58,.08);
-      --radius: 18px;
+      --paper: #fbfaf6;
+      --ink: #303832;
+      --muted: #68716a;
+      --green: #55745d;
+      --green-pale: #eaf0e7;
+      --yellow: #f5edcf;
+      --line: #e5e3d9;
+      --white: #fffefa;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; background: var(--paper); color: var(--ink);
-      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { color: var(--accent-dark); }
-    .topbar { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
-    .nav { max-width: 1080px; margin: auto; padding: 17px 26px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { display:flex; align-items:center; gap:11px; color:var(--ink); font-weight:750; letter-spacing:-.02em; }
-    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; color:white; background:var(--accent); font-size:15px; }
-    .navlinks { display:flex; gap:25px; flex-wrap:wrap; font-size:14px; font-weight:650; }
-    .navlinks a { color:var(--muted); }
-    .navlinks a:hover { color:var(--accent); }
-    .hero { background: linear-gradient(125deg,#123f49 0%,#176b68 58%,#38847a 100%); color:white; overflow:hidden; position:relative; }
-    .hero:after { content:""; position:absolute; width:440px; height:440px; border:1px solid rgba(255,255,255,.14); border-radius:50%; right:-110px; top:-230px; box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 95px rgba(255,255,255,.025); }
-    .hero-inner { max-width:1080px; margin:auto; padding:76px 26px 82px; position:relative; z-index:1; }
-    .eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:11px; font-weight:800; color:#b9ded8; margin:0 0 14px; }
-    h1 { font-size:clamp(38px,6vw,62px); line-height:1.04; letter-spacing:-.055em; margin:0; max-width:720px; }
-    .hero p { color:#e0efed; max-width:650px; font-size:18px; margin:22px 0 0; }
-    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
-    .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:999px; font-size:14px; font-weight:750; transition:transform .15s,background .15s; }
-    .button:hover { transform:translateY(-2px); }
-    .button-light { background:white; color:var(--accent-dark); }
-    .button-outline { border:1px solid rgba(255,255,255,.45); color:white; }
-    main { max-width:1080px; margin:auto; padding:58px 26px 76px; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:23px; }
-    .section-kicker { color:var(--accent); text-transform:uppercase; letter-spacing:.13em; font-size:11px; font-weight:850; margin:0 0 7px; }
-    h2 { font-size:clamp(25px,3vw,34px); letter-spacing:-.04em; line-height:1.2; margin:0; }
-    .section-intro { color:var(--muted); max-width:560px; margin:10px 0 0; }
-    .count { color:var(--muted); font-size:13px; white-space:nowrap; padding-bottom:5px; }
-    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-    .tutorial { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:23px; box-shadow:0 3px 14px rgba(24,43,58,.025); display:flex; flex-direction:column; min-height:205px; transition:transform .18s,box-shadow .18s,border-color .18s; }
-    .tutorial:hover { transform:translateY(-3px); box-shadow:var(--shadow); border-color:#c8dcd8; }
-    .card-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-    .number { width:37px; height:37px; border-radius:12px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-dark); font-size:12px; font-weight:850; }
-    .tag { background:#f0f3f5; color:#647482; padding:5px 9px; border-radius:999px; font-size:11px; font-weight:750; }
-    .tutorial h3 { font-size:19px; line-height:1.3; letter-spacing:-.025em; margin:17px 0 7px; }
-    .tutorial p { color:var(--muted); font-size:14px; margin:0 0 20px; }
-    .card-link { margin-top:auto; display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:800; }
-    .card-link span { transition:transform .15s; }
-    .card-link:hover span { transform:translateX(4px); }
-    .feature { margin-top:54px; padding:29px; border-radius:var(--radius); background:#edf3f2; border:1px solid #dce8e5; display:grid; grid-template-columns:1.2fr .8fr; gap:25px; align-items:center; }
-    .feature h2 { font-size:25px; }
-    .feature p { color:var(--muted); margin:10px 0 0; }
-    .feature-note { border-left:3px solid var(--warm); padding:5px 0 5px 17px; color:#526575; font-size:14px; }
-    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; }
-    .info-card { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:25px; }
-    .info-card h3 { margin:0 0 10px; font-size:18px; letter-spacing:-.02em; }
-    .info-card p,.info-card li { color:var(--muted); font-size:14px; }
-    .info-card ul { margin:10px 0 0; padding-left:19px; }
-    code { background:#f0f3f5; color:#3e5868; padding:2px 6px; border-radius:5px; font-size:.9em; }
-    footer { border-top:1px solid var(--line); background:white; }
-    .footer-inner { max-width:1080px; margin:auto; padding:24px 26px; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; color:var(--muted); font-size:13px; }
-    @media (max-width:680px) {
-      .nav { align-items:flex-start; flex-direction:column; }
-      .navlinks { gap:16px; }
-      .hero-inner { padding:58px 22px 64px; }
-      main { padding:43px 20px 58px; }
-      .cards,.info-grid,.feature { grid-template-columns:1fr; }
-      .section-head { align-items:flex-start; flex-direction:column; gap:7px; }
-      .feature { padding:23px; }
+    a { color: var(--green); }
+    a:hover { color: #304c37; }
+    .page { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 34px 0 25px; border-bottom: 1px solid var(--line); }
+    .site-name { font-size: 14px; color: var(--muted); }
+    .site-name span { color: var(--green); font-weight: 700; }
+    .intro { padding: 55px 0 45px; }
+    .hello { display: inline-block; background: var(--yellow); padding: 4px 11px; border-radius: 5px; font-size: 13px; }
+    h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.12; letter-spacing: -1.8px; margin: 17px 0 14px; font-weight: 750; }
+    .intro p { max-width: 650px; color: var(--muted); font-size: 17px; margin: 0; }
+    .jump { margin-top: 20px; font-size: 14px; }
+    .jump a { margin-right: 18px; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    section { padding: 30px 0; }
+    .section-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    h2 { font-size: 25px; letter-spacing: -.6px; margin: 0; }
+    .scribble { color: #b28b42; font-size: 20px; }
+    .section-lead { color: var(--muted); margin: 0 0 22px; max-width: 650px; }
+    .tutorial-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .tutorial {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 19px 20px 17px;
+      min-height: 165px;
+    }
+    .tutorial .small { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+    h3 { font-size: 18px; margin: 7px 0 5px; line-height: 1.35; }
+    .tutorial p { margin: 0 0 13px; color: var(--muted); font-size: 14px; }
+    .tutorial a { font-size: 14px; font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .note-box { background: var(--green-pale); border-radius: 9px; padding: 22px 24px; margin-top: 12px; }
+    .note-box p { margin: 5px 0 0; color: #536157; }
+    .resources { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .resource { border-top: 2px solid var(--line); padding-top: 14px; }
+    .resource h3 { margin-top: 0; }
+    .resource p, .resource li { color: var(--muted); font-size: 14px; }
+    .resource ul { padding-left: 20px; }
+    code { background: #f0eee6; padding: 2px 5px; border-radius: 4px; font-size: .9em; }
+    footer { border-top: 1px solid var(--line); margin-top: 35px; padding: 22px 0 35px; color: var(--muted); font-size: 13px; }
+    footer .page { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 650px) {
+      .tutorial-list, .resources { grid-template-columns: 1fr; }
+      .intro { padding: 40px 0 30px; }
+      .tutorial { min-height: auto; }
+      .jump a { display: inline-block; margin: 0 13px 7px 0; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#top"><span class="brand-mark">NJ</span><span>Teaching &amp; Tutorials</span></a>
-      <div class="navlinks">
-        <a href="#tutorials">Tutorials</a>
-        <a href="#seminar">Empirical Seminar</a>
-        <a href="#resources">Resources</a>
-      </div>
-    </nav>
+  <header>
+    <div class="page site-name"><span>Teaching</span> / Niklas Jocher</div>
   </header>
 
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <p class="eyebrow">Learning resources · Data analysis · EEG</p>
-      <h1>Learn by doing.<br>Make data make sense.</h1>
-      <p>A collection of teaching materials, practical examples, and step-by-step tutorials for working with data and research workflows.</p>
-      <div class="hero-actions">
-        <a class="button button-light" href="#tutorials">Explore tutorials&nbsp; ↓</a>
-        <a class="button button-outline" href="#resources">Browse resources</a>
-      </div>
+  <main class="page">
+    <div class="intro" id="top">
+      <span class="hello">A little collection of course materials</span>
+      <h1>Hi! Welcome to the<br>teaching page.</h1>
+      <p>Here you’ll find tutorials, example scripts, and other materials for learning data analysis. The idea is to work through things step by step, try the examples yourself, and get a feel for how the different pieces fit together.</p>
+      <div class="jump"><a href="#tutorials">Go to the tutorials ↓</a><a href="#seminar">Seminar materials</a><a href="#resources">Files &amp; notes</a></div>
     </div>
-  </section>
 
-  <main>
-    <section id="tutorials" aria-labelledby="tutorial-title">
-      <div class="section-head">
-        <div>
-          <p class="section-kicker">The learning library</p>
-          <h2 id="tutorial-title">Available tutorials</h2>
-          <p class="section-intro">Work through focused examples covering common steps in data preparation, analysis, and programming.</p>
-        </div>
-        <span class="count">Practical guides · Open in your browser</span>
-      </div>
-
-      <div class="cards">
+    <section id="tutorials">
+      <div class="section-heading"><h2>Let's get started</h2><span class="scribble">✳</span></div>
+      <p class="section-lead">A few practical guides. You can open them in your browser and follow along at your own pace.</p>
+      <div class="tutorial-list">
         <article class="tutorial">
-          <div class="card-top"><span class="number">01</span><span class="tag">Getting started</span></div>
-          <h3>Loading &amp; visualizing data</h3>
-          <p>Load datasets and explore TRF amplitude data with clear visualizations.</p>
-          <a class="card-link" href="01_DataLoading.html">Open tutorial <span>→</span></a>
+          <div class="small">01 · FIRST STEPS</div>
+          <h3>Loading and visualizing data</h3>
+          <p>Load some data and take a first look at TRF amplitude data.</p>
+          <a href="01_DataLoading.html">Open the tutorial →</a>
         </article>
         <article class="tutorial">
-          <div class="card-top"><span class="number">02</span><span class="tag">Data preparation</span></div>
-          <h3>Selecting &amp; filtering data</h3>
-          <p>Select and filter observations, then compute averages from your data.</p>
-          <a class="card-link" href="02_DataSelection.html">Open tutorial <span>→</span></a>
+          <div class="small">02 · DATA PREPARATION</div>
+          <h3>Selecting and filtering data</h3>
+          <p>Choose the data you need, filter observations, and calculate averages.</p>
+          <a href="02_DataSelection.html">Open the tutorial →</a>
         </article>
         <article class="tutorial">
-          <div class="card-top"><span class="number">03</span><span class="tag">Working with data</span></div>
+          <div class="small">03 · WORKING WITH DATA</div>
           <h3>Merging datasets</h3>
-          <p>Combine data frames and explore relationships using regression plots.</p>
-          <a class="card-link" href="03_FileMerging.html">Open tutorial <span>→</span></a>
+          <p>Bring data frames together and look at relationships with regression plots.</p>
+          <a href="03_FileMerging.html">Open the tutorial →</a>
         </article>
         <article class="tutorial">
-          <div class="card-top"><span class="number">04</span><span class="tag">Programming</span></div>
+          <div class="small">04 · A BIT OF PROGRAMMING</div>
           <h3>Writing functions</h3>
-          <p>Learn how to write reusable functions and put them to work.</p>
-          <a class="card-link" href="04_WritingFunctions.html">Open tutorial <span>→</span></a>
+          <p>See how functions work and how they can save you repeating the same steps.</p>
+          <a href="04_WritingFunctions.html">Open the tutorial →</a>
         </article>
         <article class="tutorial">
-          <div class="card-top"><span class="number">05</span><span class="tag">EEG analysis</span></div>
+          <div class="small">05 · EEG ANALYSIS</div>
           <h3>Evoked power analysis with Python</h3>
-          <p>A notebook-based tutorial for exploring evoked power analysis workflows.</p>
-          <a class="card-link" href="evoked_power_tutorial.html">Open tutorial <span>→</span></a>
+          <p>A notebook-based introduction to an evoked power analysis workflow.</p>
+          <a href="evoked_power_tutorial.html">Open the tutorial →</a>
         </article>
       </div>
     </section>
 
-    <section class="feature" id="seminar" aria-labelledby="seminar-title">
-      <div>
-        <p class="section-kicker">Course materials</p>
-        <h2 id="seminar-title">Empirical Seminar 2025/26</h2>
-        <p>Seminar materials and supporting files are organized in the repository. Use the source documents and datasets alongside the tutorials.</p>
+    <section id="seminar">
+      <div class="section-heading"><h2>Empirical Seminar 2025/26</h2><span class="scribble">✎</span></div>
+      <div class="note-box">
+        <strong>Course materials</strong>
+        <p>Materials for the seminar live in the repository too. Have a look at the source files and datasets below when you want to explore or rerun an example.</p>
       </div>
-      <div class="feature-note">The seminar section can be expanded with a schedule, weekly topics, assignment information, or direct links to course materials as those details are added.</div>
     </section>
 
-    <section id="resources" style="margin-top:54px" aria-labelledby="resources-title">
-      <p class="section-kicker">Keep exploring</p>
-      <h2 id="resources-title">Source files &amp; notes</h2>
-      <div class="info-grid">
-        <article class="info-card">
-          <h3>Working with the source files</h3>
-          <p>The repository includes editable source materials and data files:</p>
+    <section id="resources">
+      <div class="section-heading"><h2>Files, notes &amp; useful bits</h2></div>
+      <p class="section-lead">If you want to look under the hood or adapt an example, these are the folders to know about.</p>
+      <div class="resources">
+        <div class="resource">
+          <h3>Where things live</h3>
           <ul>
-            <li><code>.Rmd</code> files are in <code>Empirical_Seminar_25-26/</code>.</li>
-            <li>CSV and other data files are in <code>data/</code>.</li>
+            <li><code>.Rmd</code> source files: <code>Empirical_Seminar_25-26/</code></li>
+            <li>CSV and other data files: <code>data/</code></li>
           </ul>
           <p>You can use the <code>.Rmd</code> files to regenerate the HTML outputs locally with your own datasets.</p>
-        </article>
-        <article class="info-card">
-          <h3>About these materials</h3>
-          <ul>
-            <li>HTML tutorials are designed to be viewed in a modern web browser.</li>
-            <li>The repository supports educational work in data analysis and EEG tutorials.</li>
-            <li>Keep the original source files if you want to adapt or regenerate a tutorial.</li>
-          </ul>
-        </article>
+        </div>
+        <div class="resource">
+          <h3>A quick note</h3>
+          <p>The tutorials are HTML pages, so you can read them in a regular web browser. The original source files are worth keeping if you want to change an example or run it with different data.</p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner"><span>Teaching resources · Niklas Jocher</span><a href="#top">Back to top ↑</a></div>
-  </footer>
+  <footer><div class="page"><span>Teaching materials · Niklas Jocher</span><a href="#top">Back to the top ↑</a></div></footer>
 </body>
 </html>
