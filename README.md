@@ -1,8 +1,17 @@
-# Teaching
+---
+title: "Teaching"
+author: "Niklas Jocher"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
 
 Welcome! This repository contains materials for tutoring and example scripts/tutorials for data analysis.  
 
-
+# R
 ---
 
 ## Available Tutorials
@@ -15,19 +24,7 @@ Welcome! This repository contains materials for tutoring and example scripts/tut
 | `04_WritingFunctions.html` | How to write functions and use them | [View Online](https://ndjoc.github.io/Teaching/04_WritingFunctions.html) |
 
 
----
-
-## Source Files
-
-- `.Rmd` files are located in the `Empirical_Seminar_25-26/` folder  
-- CSV/data files are located in the `data/` folder  
-
-You can use the `.Rmd` files to regenerate the HTML outputs locally with your own datasets.
-
----
-
-## Notes
-
-- All HTML files are rendered using **R Markdown** and are viewable in any modern web browser.  
-- The repository is intended for educational purposes in data analysis and MEG tutorials.
-
+# Python
+| File | Description | Link |
+|------|------------|------|
+| `evoked_power_tutorial.html` | Calculating evoked power | [View Online](https://ndjoc.github.io/Teaching/evoked_power_tutorial.html) |
