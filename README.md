@@ -1,13 +1,7 @@
 ---
 title: "Teaching"
 author: "Niklas Jocher"
-date: "`r Sys.Date()`"
-output: html_document
 ---
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
 
 Welcome! This repository contains materials for tutoring and example scripts/tutorials for data analysis.  
 
